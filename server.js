@@ -4,13 +4,11 @@ const cors = require('cors');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
+const { initDatabase, userOps, sessionOps, questOps, friendOps, voteOps } = require('./database');
+const SQLiteSessionStore = require('./sessionStore');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// In-memory storage (in production, use a real database)
-const users = new Map();
-const userSessions = new Map();
 
 // Middleware
 app.use(cors({
@@ -58,10 +56,9 @@ app.post('/api/register', async (req, res) => {
     }
     
     // Check if user already exists
-    for (let user of users.values()) {
-      if (user.email === email || user.username === username) {
-        return res.status(400).json({ error: 'User already exists with that email or username' });
-      }
+    const existingUser = await userOps.getUserByEmail(email);
+    if (existingUser) {
+      return res.status(400).json({ error: 'User already exists with that email' });
     }
     
     // Hash password
@@ -74,13 +71,12 @@ app.post('/api/register', async (req, res) => {
       username,
       email,
       password: hashedPassword,
-      createdAt: new Date().toISOString(),
       level: 1,
       xp: 0,
       streak: 0
     };
     
-    users.set(userId, newUser);
+    await userOps.createUser(newUser);
     
     // Create session
     req.session.userId = userId;
@@ -100,13 +96,7 @@ app.post('/api/login', async (req, res) => {
     const { email, password } = req.body;
     
     // Find user by email
-    let foundUser = null;
-    for (let user of users.values()) {
-      if (user.email === email) {
-        foundUser = user;
-        break;
-      }
-    }
+    const foundUser = await userOps.getUserByEmail(email);
     
     if (!foundUser) {
       return res.status(401).json({ error: 'Invalid email or password' });
@@ -141,14 +131,19 @@ app.post('/api/logout', (req, res) => {
   });
 });
 
-app.get('/api/me', requireAuth, (req, res) => {
-  const user = users.get(req.session.userId);
-  if (!user) {
-    return res.status(404).json({ error: 'User not found' });
+app.get('/api/me', requireAuth, async (req, res) => {
+  try {
+    const user = await userOps.getUserById(req.session.userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    const { password: _, ...userResponse } = user;
+    res.json({ user: userResponse });
+  } catch (error) {
+    console.error('Error fetching user:', error);
+    res.status(500).json({ error: 'Internal server error' });
   }
-  
-  const { password: _, ...userResponse } = user;
-  res.json({ user: userResponse });
 });
 
 // Get user profile by ID
@@ -299,11 +294,6 @@ app.get('/api/daily-quest', (req, res) => {
       type: "mindfulness"
     },
     {
-      title: "Do 10 jumping jacks",
-      description: "Get your heart rate up with some quick movement",
-      type: "fitness"
-    },
-    {
       title: "Eat one piece of fruit",
       description: "Add some natural vitamins to your day",
       type: "nutrition"
@@ -312,11 +302,6 @@ app.get('/api/daily-quest', (req, res) => {
       title: "Compliment someone",
       description: "Brighten someone's day with a genuine compliment",
       type: "kindness"
-    },
-    {
-      title: "Take 5 deep breaths",
-      description: "Pause and focus on your breathing for a moment of calm",
-      type: "wellness"
     },
     {
       title: "Dance to one song",
@@ -345,15 +330,14 @@ app.get('/api/daily-quest', (req, res) => {
 });
 
 // API endpoint for friends
-app.get('/api/friends', (req, res) => {
-  res.json([
-    { id: 1, name: 'Alice Johnson', status: 'online', progress: 85, avatar: 'AJ' },
-    { id: 2, name: 'Bob Smith', status: 'offline', progress: 72, avatar: 'BS' },
-    { id: 3, name: 'Charlie Brown', status: 'online', progress: 94, avatar: 'CB' },
-    { id: 4, name: 'Diana Prince', status: 'online', progress: 68, avatar: 'DP' },
-    { id: 5, name: 'Eve Wilson', status: 'offline', progress: 91, avatar: 'EW' },
-    { id: 6, name: 'Frank Miller', status: 'online', progress: 77, avatar: 'FM' }
-  ]);
+app.get('/api/friends', requireAuth, async (req, res) => {
+  try {
+    const friends = await friendOps.getFriends(req.session.userId);
+    res.json(friends);
+  } catch (error) {
+    console.error('Error fetching friends:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
 });
 
 // API endpoint for sending invitations
@@ -616,6 +600,18 @@ app.post('/api/vote', (req, res) => {
   res.json({ success: true, message: 'Vote recorded successfully!' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Daily Quest app running on http://localhost:${PORT}`);
-});
+// Start server
+async function startServer() {
+  try {
+    await initDatabase();
+    app.listen(PORT, () => {
+      console.log(`Daily Quest app running on http://localhost:${PORT}`);
+      console.log('SQLite database initialized successfully');
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+startServer();

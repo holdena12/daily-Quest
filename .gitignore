@@ -85,6 +85,11 @@ public
 tmp/
 temp/
 
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
 # Logs
 logs
 *.log
