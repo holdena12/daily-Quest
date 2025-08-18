@@ -1,6 +1,13 @@
 {
-  "version": 2,
-  "env": {
-    "MONGODB_URI": "mongodb+srv://dailyquest-user:3UCEshB82n4k*8*@cluster0.idvnn63.mongodb.net/daily-quest?retryWrites=true&w=majority&appName=Cluster0"
-  }
+  "headers": [
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
 }
