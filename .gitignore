@@ -58,6 +58,7 @@ jspm_packages/
 
 # dotenv environment variables file
 .env
+.env.example
 .env.test
 .env.local
 .env.production

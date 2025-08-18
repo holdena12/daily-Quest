@@ -4,8 +4,7 @@ const cors = require('cors');
 const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
-const { initDatabase, userOps, sessionOps, questOps, friendOps, voteOps } = require('./database');
-const SQLiteSessionStore = require('./sessionStore');
+const { connectDB, userOps, sessionOps, questOps, friendOps, voteOps } = require('./mongodb');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -603,10 +602,10 @@ app.post('/api/vote', (req, res) => {
 // Start server
 async function startServer() {
   try {
-    await initDatabase();
+    await connectDB();
     app.listen(PORT, () => {
       console.log(`Daily Quest app running on http://localhost:${PORT}`);
-      console.log('SQLite database initialized successfully');
+      console.log('MongoDB connected successfully');
     });
   } catch (error) {
     console.error('Failed to start server:', error);

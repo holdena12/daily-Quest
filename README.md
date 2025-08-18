@@ -28,6 +28,7 @@ A modern, social web application that brings people together through daily commu
 ### Prerequisites
 - Node.js (v14 or higher)
 - npm or yarn
+- MongoDB Atlas account (free tier available)
 
 ### Installation
 
@@ -42,19 +43,51 @@ A modern, social web application that brings people together through daily commu
    npm install
    ```
 
-3. **Start the development server**
+3. **Set up MongoDB Atlas**
+   - Create account at [MongoDB Atlas](https://www.mongodb.com/atlas)
+   - Create a free cluster
+   - Get your connection string
+   - Create a `.env` file with your connection string
+
+4. **Start the development server**
    ```bash
    npm start
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to `http://localhost:3000`
+
+## 🚀 Deployment to Vercel
+
+### 1. Set up MongoDB Atlas
+- Create a MongoDB Atlas account
+- Create a free cluster
+- Get your connection string
+
+### 2. Deploy to Vercel
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+
+# Set environment variable
+vercel env add MONGODB_URI
+# Paste your MongoDB connection string when prompted
+```
+
+### 3. Environment Variables
+Set these in your Vercel dashboard:
+- `MONGODB_URI`: Your MongoDB Atlas connection string
 
 ## 🏗️ Project Structure
 
 ```
 daily-Quest/
 ├── server.js              # Express.js backend server
+├── mongodb.js             # MongoDB configuration and models
+├── vercel.json            # Vercel deployment configuration
 ├── package.json           # Project dependencies and scripts
 ├── public/                # Frontend assets
 │   ├── index.html        # Main HTML structure
