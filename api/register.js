@@ -106,8 +106,8 @@ module.exports = async (req, res) => {
       VALUES ($1, $2, $3)
     `, [user.id, sessionToken, expiresAt]);
     
-    // Set session cookie
-    res.setHeader('Set-Cookie', `session=${sessionToken}; HttpOnly; Path=/; Max-Age=${30 * 24 * 60 * 60}; SameSite=Lax`);
+    // Set session cookie with proper settings for Vercel
+    res.setHeader('Set-Cookie', `session=${sessionToken}; HttpOnly; Path=/; Max-Age=${30 * 24 * 60 * 60}; SameSite=None; Secure`);
     
     // Return user data
     res.status(201).json({ 
