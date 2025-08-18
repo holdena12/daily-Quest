@@ -15,7 +15,13 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { username, email, password } = req.body;
+    // Parse request body if it's a string
+    let body = req.body;
+    if (typeof body === 'string') {
+      body = JSON.parse(body);
+    }
+    
+    const { username, email, password } = body;
     
     // Validation
     if (!username || !email || !password) {
