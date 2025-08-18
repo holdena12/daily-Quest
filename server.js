@@ -15,6 +15,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+app.use(express.static('public'));
 app.use(session({
   secret: 'daily-quest-secret-key',
   resave: false,
@@ -25,8 +26,10 @@ app.use(session({
   }
 }));
 
-// Remove static file serving and root route for Vercel deployment
-// Vercel will handle static files and the root route
+// Serve the main HTML file
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // Authentication middleware
 function requireAuth(req, res, next) {
