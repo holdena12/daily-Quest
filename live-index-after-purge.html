@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quest</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Authentication Forms -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-forms">
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <div class="auth-header">
+                    <h1 class="auth-logo">Daily Quest</h1>
+                    <p class="auth-subtitle">Welcome back! Ready for today's quests?</p>
+                </div>
+                
+                <form id="login-form-element">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-btn">Login</button>
+                </form>
+                
+                <p class="auth-switch">
+                    Don't have an account? 
+                    <button type="button" id="show-register" class="link-btn">Sign up here</button>
+                </p>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form">
+                <div class="auth-header">
+                    <h1 class="auth-logo">Join Daily Quest</h1>
+                    <p class="auth-subtitle">Start your journey to better daily habits!</p>
+                </div>
+                
+                <form id="register-form-element">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" required placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required placeholder="Create a password (6+ characters)">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+                </form>
+                
+                <p class="auth-switch">
+                    Already have an account? 
+                    <button type="button" id="show-login" class="link-btn">Login here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (hidden until authenticated) -->
+    <div id="app-container" class="container" style="display: none;">
+        <!-- Header -->
+        <header class="header glass-card">
+            <div class="header-content">
+                <h1 class="logo">Daily Quest</h1>
+                <div class="user-stats">
+                    <div class="stat">
+                        <span class="stat-label">Level</span>
+                        <span class="stat-value" id="user-level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">XP</span>
+                        <span class="stat-value" id="user-xp">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value" id="user-streak">0 days</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Friends</span>
+                        <span class="stat-value">23</span>
+                    </div>
+                    <button class="btn btn-secondary" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Progress Section -->
+            <section class="progress-section glass-card">
+                <h2>🏆 Your Progress</h2>
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <span class="progress-number" id="current-streak">5</span>
+                        <span class="progress-label">Day Streak</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-number" id="monthly-completion">12</span>
+                        <span class="progress-label">This Month</span>
+                    </div>
+                    <div class="progress-stat">
+                        <span class="progress-number" id="total-completed">87</span>
+                        <span class="progress-label">Total Quests</span>
+                    </div>
+                </div>
+                <div class="daily-status" id="daily-status">
+                    <span class="status-indicator pending" id="status-indicator">⏳</span>
+                    <span class="status-text" id="status-text">Quest not completed yet</span>
+                </div>
+            </section>
+
+            <!-- Social Section -->
+            <section class="social-section glass-card">
+                <div class="section-header">
+                    <h2>Social Hub</h2>
+                    <button class="btn btn-social" id="invite-friends-btn">Invite Friends</button>
+                </div>
+                
+                <div class="social-stats">
+                    <div class="social-stat">
+                        <div class="social-stat-value">23</div>
+                        <div class="social-stat-label">Active Friends</div>
+                    </div>
+                    <div class="social-stat">
+                        <div class="social-stat-value">147</div>
+                        <div class="social-stat-label">Community Rank</div>
+                    </div>
+                    <div class="social-stat">
+                        <div class="social-stat-value">89%</div>
+                        <div class="social-stat-label">Team Completion</div>
+                    </div>
+                    <div class="social-stat">
+                        <div class="social-stat-value">15</div>
+                        <div class="social-stat-label">Shared Quests</div>
+                    </div>
+                </div>
+
+                <div class="friends-list" id="friends-list">
+                    <!-- Friends will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Quest Voting Section -->
+            <section class="voting-section glass-card">
+                <div class="section-header">
+                    <h2>🗳️ Vote for Tomorrow's Quests</h2>
+                    <div class="voting-timer">
+                        <span id="voting-timer">Voting closes in 8h 32m</span>
+                    </div>
+                </div>
+                <p style="color: #94a3b8; margin-bottom: 24px;">Help choose tomorrow's community quests! Vote for your favorites:</p>
+                <div id="voting-container" class="voting-grid">
+                    <!-- Voting options will be loaded here -->
+                </div>
+                <div class="voting-stats" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(139, 69, 219, 0.2);">
+                    <span style="color: #94a3b8; font-size: 0.875rem;">👥 <span id="total-voters">47</span> community members have voted so far</span>
+                </div>
+            </section>
+
+            <!-- Daily Quest Section -->
+            <section class="daily-quest-section glass-card">
+                <div class="section-header">
+                    <h2>🎯 Today's Community Quest</h2>
+                    <div class="quest-actions">
+                        <button class="btn btn-secondary" onclick="app.shareQuest()">📤 Share Quest</button>
+                        <div class="quest-date" id="quest-date">
+                            <!-- Date will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                <div id="daily-quest-container" class="daily-quest-display">
+                    <!-- Daily quest will be loaded here -->
+                </div>
+                <div class="community-stats" id="community-stats">
+                    <!-- Community participation stats -->
+                </div>
+            </section>
+
+            <!-- Daily Rewards -->
+            <section class="rewards-section glass-card">
+                <h2>Rewards</h2>
+                <div class="rewards-grid">
+                    <div class="reward-card">
+                        <div class="reward-icon">🏆</div>
+                        <h3>Achievement Hunter</h3>
+                        <p>Complete 5 quests in a day</p>
+                        <div class="reward-progress">4/5</div>
+                    </div>
+                    <div class="reward-card">
+                        <div class="reward-icon">🔥</div>
+                        <h3>Streak Master</h3>
+                        <p>Maintain a 7-day streak</p>
+                        <div class="reward-progress">7/7</div>
+                    </div>
+                    <div class="reward-card">
+                        <div class="reward-icon">👥</div>
+                        <h3>Social Butterfly</h3>
+                        <p>Complete quests with 10 friends</p>
+                        <div class="reward-progress">8/10</div>
+                    </div>
+                    <div class="reward-card">
+                        <div class="reward-icon">🎯</div>
+                        <h3>Team Player</h3>
+                        <p>Help friends complete 20 quests</p>
+                        <div class="reward-progress">12/20</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div> <!-- End of app-container -->
+
+    <!-- Quest Modal -->
+    <div id="quest-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Quest</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="quest-form">
+                <div class="form-group">
+                    <label for="quest-title">Quest Title</label>
+                    <input type="text" id="quest-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="quest-description">Description</label>
+                    <textarea id="quest-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="quest-difficulty">Difficulty</label>
+                    <select id="quest-difficulty">
+                        <option value="Easy">Easy (50 XP)</option>
+                        <option value="Medium">Medium (100 XP)</option>
+                        <option value="Hard">Hard (200 XP)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quest-social">
+                        <input type="checkbox" id="quest-social" style="margin-right: 8px;">
+                        Share with friends
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Quest</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invite Friends Modal -->
+    <div id="invite-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Invite Friends</h3>
+                <button class="modal-close" id="invite-close">&times;</button>
+            </div>
+            <div style="padding: 32px;">
+                <div class="form-group">
+                    <label>Share your invite link</label>
+                    <div style="display: flex; gap: 12px;">
+                        <input type="text" id="invite-link" value="https://dailyquest.app/invite/abc123" readonly style="flex: 1;">
+                        <button class="btn btn-secondary" id="copy-link">Copy</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Or invite by email</label>
+                    <input type="email" id="friend-email" placeholder="friend@example.com">
+                    <button class="btn btn-social" id="send-invite" style="margin-top: 12px; width: 100%;">Send Invitation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Quests Modal -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content share-modal-content">
+            <div class="modal-header">
+                <h3>Share Quest with Friends</h3>
+                <button class="modal-close" onclick="app.closeModal('share-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-container">
+                    <!-- Quest being shared -->
+                    <div class="share-quest-info">
+                        <h4>Quest to Share:</h4>
+                        <div id="share-quest-preview" class="quest-preview-card">
+                            <!-- Quest details will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Friend selection -->
+                    <div class="share-friends-section">
+                        <h4>Select Friends to Share With:</h4>
+                        <div id="share-friend-selector" class="share-friends-list">
+                            <!-- Friend checkboxes will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Share message -->
+                    <div class="share-message-section">
+                        <label for="share-message">Add a message (optional):</label>
+                        <textarea id="share-message" placeholder="Check out this awesome quest! Think you can do it? 💪" maxlength="200"></textarea>
+                        <div class="character-count">
+                            <span id="share-char-count">0</span>/200
+                        </div>
+                    </div>
+                    
+                    <!-- Action buttons -->
+                    <div class="share-actions">
+                        <button class="btn btn-secondary" onclick="app.closeModal('share-modal')">Cancel</button>
+                        <button class="btn btn-social" id="send-share-btn" disabled>Share Quest</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quest Completion Modal -->
+    <div id="complete-quest-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="complete-quest-title">Complete Quest</h3>
+                <button class="modal-close" id="complete-close">&times;</button>
+            </div>
+            <form id="complete-quest-form" style="padding: 32px;">
+                <div id="quest-completion-content">
+                    <!-- Dynamic content based on quest type -->
+                </div>
+                <div class="modal-actions" style="margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Complete Quest</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-modal-content">
+            <div class="modal-header">
+                <h3>User Profile</h3>
+                <button class="modal-close" onclick="app.closeModal('profile-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-container">
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+                        <div class="profile-avatar-large" id="profile-avatar-large">
+                            <!-- Avatar will be set by JS -->
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profile-username">Username</h2>
+                            <p id="profile-status" class="profile-status">online</p>
+                            <div class="profile-join-date">
+                                <span>Member since <span id="profile-join-date">January 2024</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Stats -->
+                    <div class="profile-stats-grid">
+                        <div class="profile-stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="profile-level">1</span>
+                                <span class="stat-label">Level</span>
+                            </div>
+                        </div>
+                        <div class="profile-stat-card">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="profile-xp">0</span>
+                                <span class="stat-label">Total XP</span>
+                            </div>
+                        </div>
+                        <div class="profile-stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="profile-streak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                        <div class="profile-stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="profile-completed">24</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="profile-section">
+                        <h3>Recent Activity</h3>
+                        <div id="profile-recent-activity" class="activity-list">
+                            <!-- Activity items will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="profile-section">
+                        <h3>Achievements</h3>
+                        <div id="profile-achievements" class="achievements-grid">
+                            <!-- Achievement badges will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="profile-actions">
+                        <button class="btn btn-primary" id="send-encouragement-btn">
+                            💪 Send Encouragement
+                        </button>
+                        <button class="btn btn-secondary" id="challenge-friend-btn">
+                            ⚔️ Challenge to Quest
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge Quest Modal -->
+    <div id="challenge-modal" class="modal">
+        <div class="modal-content challenge-modal-content">
+            <div class="modal-header">
+                <h3>Challenge Friend to Quest</h3>
+                <button class="modal-close" onclick="app.closeModal('challenge-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="challenge-container">
+                    <div class="challenge-info">
+                        <p>Choose a quest to challenge <span id="challenge-friend-name">friend</span> to complete:</p>
+                    </div>
+                    
+                    <!-- Quest Selection -->
+                    <div class="quest-selection-section">
+                        <h4>Your Current Quests</h4>
+                        <div id="challenge-current-quests" class="challenge-quest-list">
+                            <!-- Current quests will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="quest-selection-section">
+                        <h4>Generate New Quest</h4>
+                        <div class="generate-quest-option">
+                            <div class="quest-option-card generate-new-quest" id="generate-challenge-quest">
+                                <div class="quest-option-icon">🎲</div>
+                                <div class="quest-option-content">
+                                    <div class="quest-option-title">Generate Random Quest</div>
+                                    <div class="quest-option-description">Create a new quest to challenge your friend with</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge Message -->
+                    <div class="challenge-message-section">
+                        <label for="challenge-message">Add a message (optional):</label>
+                        <textarea id="challenge-message" placeholder="Good luck! I think you can do this! 💪" maxlength="200"></textarea>
+                        <div class="character-count">
+                            <span id="message-char-count">0</span>/200
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="challenge-actions">
+                        <button class="btn btn-secondary" onclick="app.closeModal('challenge-modal')">Cancel</button>
+                        <button class="btn btn-primary" id="send-challenge-btn" disabled>Send Challenge</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
