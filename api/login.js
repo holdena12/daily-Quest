@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
-const db = require('../postgresql');
+const { Pool } = require('pg');
 
 module.exports = async (req, res) => {
   // Enable CORS
@@ -18,8 +18,9 @@ module.exports = async (req, res) => {
     return;
   }
 
+  let pool;
   try {
-    // Parse request body if it's a string
+    // Parse request body
     let body = req.body;
     if (typeof body === 'string') {
       body = JSON.parse(body);
@@ -32,11 +33,16 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
     
-    // Initialize database
-    await db.init();
+    // Create database connection
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false }
+    });
     
     // Find user by email
-    const user = await db.getUserByEmail(email);
+    const result = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+    const user = result.rows[0];
+    
     if (!user) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -52,12 +58,15 @@ module.exports = async (req, res) => {
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 30); // 30 days
     
-    await db.createSession(user.id, sessionToken, expiresAt);
+    await pool.query(`
+      INSERT INTO user_sessions (user_id, session_token, expires_at)
+      VALUES ($1, $2, $3)
+    `, [user.id, sessionToken, expiresAt]);
     
     // Set session cookie
     res.setHeader('Set-Cookie', `session=${sessionToken}; HttpOnly; Path=/; Max-Age=${30 * 24 * 60 * 60}; SameSite=Lax`);
     
-    // Return user data (without password hash)
+    // Return user data
     res.status(200).json({ 
       user: {
         id: user.id,
@@ -72,6 +81,13 @@ module.exports = async (req, res) => {
     
   } catch (error) {
     console.error('Login error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    res.status(500).json({ 
+      error: 'Internal server error',
+      message: error.message 
+    });
+  } finally {
+    if (pool) {
+      await pool.end();
+    }
   }
 };

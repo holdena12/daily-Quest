@@ -1,4 +1,4 @@
-const db = require('../postgresql');
+const { Pool } = require('pg');
 
 function getSessionTokenFromRequest(req) {
   // Try to get session from cookie
@@ -9,13 +9,6 @@ function getSessionTokenFromRequest(req) {
       return sessionCookie.split('=')[1];
     }
   }
-  
-  // Try to get from Authorization header
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    return authHeader.substring(7);
-  }
-  
   return null;
 }
 
@@ -35,18 +28,29 @@ module.exports = async (req, res) => {
     return;
   }
 
+  let pool;
   try {
-    // Initialize database
-    await db.init();
-    
     // Get session token
     const sessionToken = getSessionTokenFromRequest(req);
     if (!sessionToken) {
       return res.status(401).json({ error: 'No session token provided' });
     }
     
+    // Create database connection
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: false }
+    });
+    
     // Get user from session
-    const user = await db.getSessionUser(sessionToken);
+    const result = await pool.query(`
+      SELECT u.id, u.username, u.email, u.level, u.xp, u.streak, u.created_at
+      FROM user_sessions s
+      JOIN users u ON s.user_id = u.id
+      WHERE s.session_token = $1 AND s.expires_at > NOW()
+    `, [sessionToken]);
+    
+    const user = result.rows[0];
     if (!user) {
       return res.status(401).json({ error: 'Invalid or expired session' });
     }
@@ -56,6 +60,13 @@ module.exports = async (req, res) => {
     
   } catch (error) {
     console.error('Me endpoint error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    res.status(500).json({ 
+      error: 'Internal server error',
+      message: error.message 
+    });
+  } finally {
+    if (pool) {
+      await pool.end();
+    }
   }
 };
