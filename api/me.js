@@ -45,19 +45,43 @@ module.exports = async (req, res) => {
     
     // Get user from session
     const result = await pool.query(`
-      SELECT u.id, u.username, u.email, u.level, u.xp, u.streak, u.created_at
+      SELECT u.id, u.username, u.email, u.level, u.xp, u.streak, u.created_at,
+             s.expires_at, CURRENT_TIMESTAMP as now_time
       FROM user_sessions s
       JOIN users u ON s.user_id = u.id
-      WHERE s.session_token = $1 AND s.expires_at > NOW()
+      WHERE s.session_token = $1 AND s.expires_at > CURRENT_TIMESTAMP
     `, [sessionToken]);
     
     const user = result.rows[0];
     if (!user) {
-      return res.status(401).json({ error: 'Invalid or expired session' });
+      // Let's also check what sessions exist for debugging
+      const debugResult = await pool.query(`
+        SELECT session_token, expires_at, CURRENT_TIMESTAMP as now_time,
+               (expires_at > CURRENT_TIMESTAMP) as is_valid
+        FROM user_sessions 
+        WHERE session_token = $1
+      `, [sessionToken]);
+      
+      const debugInfo = debugResult.rows[0];
+      
+      return res.status(401).json({ 
+        error: 'Invalid or expired session',
+        debug: debugInfo || 'Session not found'
+      });
     }
     
     // Return user data
-    res.status(200).json({ user });
+    res.status(200).json({ 
+      user: {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        level: user.level,
+        xp: user.xp,
+        streak: user.streak,
+        created_at: user.created_at
+      }
+    });
     
   } catch (error) {
     console.error('Me endpoint error:', error);
