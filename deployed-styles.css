@@ -931,7 +931,7 @@ body::before {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 32px;
+    padding: 32px 32px 24px;
     border-bottom: 1px solid rgba(139, 69, 219, 0.2);
 }
 
@@ -1022,721 +1022,48 @@ body::before {
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {
-        padding: 16px 12px;
-        max-width: 100%;
-        margin: 0 auto;
+        padding: 15px;
     }
     
-    /* Header Mobile Improvements */
     .header-content {
         flex-direction: column;
-        gap: 16px;
+        gap: 20px;
         text-align: center;
-        padding: 16px 0;
     }
     
     .user-stats {
         justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-    
-    .logo {
-        font-size: 1.8rem;
-        margin-bottom: 8px;
-    }
-    
-    .stat-value {
-        font-size: 1.1rem;
-    }
-    
-    .stat-label {
-        font-size: 0.75rem;
-    }
-    
-    /* Section Headers Mobile */
-    .section-header {
-        flex-direction: column;
-        gap: 12px;
-        align-items: stretch;
-        text-align: center;
-        margin-bottom: 20px;
-    }
-    
-    .section-header h2 {
-        font-size: 1.4rem;
-        margin-bottom: 8px;
-    }
-    
-    .section-header p {
-        font-size: 0.9rem;
-        line-height: 1.4;
-    }
-    
-    /* Daily Quest Section Mobile - Higher Specificity */
-    body .daily-quest-section {
-        padding: 20px 16px !important;
-        margin-bottom: 24px !important;
-    }
-    
-    body .daily-quest-card {
-        padding: 20px 16px !important;
-        margin-bottom: 20px !important;
-    }
-    
-    body .quest-header {
-        flex-direction: column !important;
-        gap: 12px !important;
-        text-align: center !important;
-        margin-bottom: 16px !important;
-    }
-    
-    body .quest-title {
-        font-size: 1.3rem !important;
-        line-height: 1.3 !important;
-    }
-    
-    body .quest-description {
-        font-size: 0.9rem !important;
-        line-height: 1.4 !important;
-    }
-    
-    body .quest-meta {
-        flex-direction: column !important;
-        gap: 8px !important;
-        align-items: center !important;
-        margin-bottom: 16px !important;
-    }
-    
-    body .quest-actions {
-        flex-direction: column !important;
-        gap: 12px !important;
-        align-items: stretch !important;
-        justify-content: center !important;
-        padding: 0 8px !important;
-    }
-    
-    body .quest-actions .btn {
-        width: calc(100% - 16px) !important;
-        max-width: 280px !important;
-        margin: 0 auto !important;
-        padding: 10px 16px !important;
-        font-size: 0.9rem !important;
-        min-height: 36px !important;
-    }
-    
-    /* Progress Section Mobile - Higher Specificity */
-    body .progress-stats {
-        grid-template-columns: 1fr !important;
-        gap: 16px !important;
-        margin-bottom: 20px !important;
-        padding: 0 8px !important;
-    }
-    
-    body .progress-stat {
-        padding: 16px 12px !important;
-    }
-    
-    body .progress-number {
-        font-size: 1.6rem !important;
-        margin-bottom: 4px !important;
-    }
-    
-    body .progress-label {
-        font-size: 0.75rem !important;
-    }
-    
-    body .daily-status {
-        flex-direction: column !important;
-        gap: 12px !important;
-        padding: 16px !important;
-        text-align: center !important;
-        justify-content: center !important;
-        margin: 0 8px !important;
-    }
-    
-    /* Friends Section Mobile - Higher Specificity */
-    body .friends-list {
-        grid-template-columns: 1fr !important;
-        gap: 16px !important;
-        padding: 0 8px !important;
-    }
-    
-    body .friend-card {
-        padding: 16px 12px !important;
-        flex-direction: column !important;
-        text-align: center !important;
-        gap: 12px !important;
-        align-items: center !important;
-    }
-    
-    body .friend-info {
-        align-items: center !important;
-        text-align: center !important;
-    }
-    
-    body .friend-actions {
-        flex-direction: column !important;
-        gap: 8px !important;
-        width: 100% !important;
-        max-width: 200px !important;
-    }
-    
-    body .friend-actions .btn {
-        width: 100% !important;
-        padding: 8px 12px !important;
-        font-size: 0.8rem !important;
-        min-height: 32px !important;
-    }
-    
-    /* Community Stats Mobile */
-    .community-stats {
-        padding: 16px 12px;
-        margin-bottom: 20px;
-    }
-    
-    .participation-stats {
-        flex-direction: column;
-        gap: 16px;
-        justify-content: center;
-    }
-    
-    .participation-stat {
-        gap: 6px;
-    }
-    
-    .participation-number {
-        font-size: 1.4rem;
-    }
-    
-    .participation-label {
-        font-size: 0.75rem;
-    }
-    
-    /* Modal Mobile Improvements */
-    .modal-content {
-        width: 88%;
-        max-height: 80vh;
-        margin: 20px;
-        border-radius: 16px;
-    }
-    
-    .modal-header {
-        padding: 20px 16px;
-    }
-    
-    .modal-header h3 {
-        font-size: 1.3rem;
-    }
-    
-    .modal-close {
-        width: 32px;
-        height: 32px;
-        font-size: 1.1rem;
-    }
-    
-    /* Share Modal Mobile */
-    .share-container {
-        padding: 16px 0;
-    }
-    
-    .share-quest-info,
-    .share-friends-section,
-    .share-message-section {
-        padding: 0 16px;
-        margin-bottom: 24px;
-    }
-    
-    .quest-preview-card {
-        margin: 0 16px;
-        padding: 16px;
-        flex-direction: column;
-        text-align: center;
-        gap: 12px;
-        align-items: center;
-    }
-    
-    .share-friends-list {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-    
-    .share-friend-item {
-        padding: 12px;
-        gap: 12px;
-    }
-    
-    .share-actions {
-        padding: 20px 16px 0 16px;
-        margin: 0 16px;
-        flex-direction: column;
-        gap: 12px;
-        justify-content: center;
-    }
-    
-    .share-actions .btn {
-        width: calc(100% - 32px);
-        max-width: 200px;
-        margin: 0 auto;
-        padding: 10px 16px;
-        font-size: 0.9rem;
-        min-height: 36px;
-    }
-    
-    /* Challenge Modal Mobile */
-    .challenge-container {
-        padding: 0 16px;
-    }
-    
-    .quest-selection-section {
-        margin-bottom: 20px;
-    }
-    
-    .challenge-quest-list {
-        gap: 12px;
-    }
-    
-    .quest-option-card {
-        padding: 16px;
-        flex-direction: column;
-        text-align: center;
-        gap: 12px;
-        align-items: center;
-    }
-    
-    .challenge-actions {
-        flex-direction: column;
-        gap: 12px;
-        padding: 20px 16px 0 16px;
-        margin: 0 16px;
-        justify-content: center;
-    }
-    
-    .challenge-actions .btn {
-        width: calc(100% - 32px);
-        max-width: 200px;
-        margin: 0 auto;
-        padding: 10px 16px;
-        font-size: 0.9rem;
-        min-height: 36px;
-    }
-    
-    /* Profile Modal Mobile */
-    .profile-container {
-        padding: 0 16px;
-    }
-    
-    .profile-header {
-        flex-direction: column;
-        text-align: center;
-        gap: 16px;
-        margin-bottom: 20px;
-    }
-    
-    .profile-avatar-large {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
-    }
-    
-    .profile-stats-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        margin-bottom: 20px;
-    }
-    
-    .profile-stat-card {
-        padding: 16px;
-        flex-direction: column;
-        text-align: center;
-        gap: 12px;
-    }
-    
-    .profile-actions {
-        flex-direction: column;
-        gap: 12px;
-        padding: 20px 16px 0 16px;
-        margin: 0 16px;
-        justify-content: center;
-    }
-    
-    .profile-actions .btn {
-        width: calc(100% - 32px);
-        max-width: 200px;
-        margin: 0 auto;
-        padding: 10px 16px;
-        font-size: 0.9rem;
-        min-height: 36px;
-    }
-    
-    /* Authentication Mobile */
-    .auth-container {
-        padding: 12px !important;
-    }
-    
-    .auth-forms {
-        max-width: 100% !important;
-    }
-    
-    .auth-form {
-        padding: 24px 20px !important;
-        border-radius: 16px !important;
-    }
-    
-    .auth-form h2 {
-        font-size: 1.4rem !important;
-        margin-bottom: 20px !important;
-    }
-    
-    .form-group {
-        margin-bottom: 16px !important;
-    }
-    
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-        padding: 12px 16px !important;
-        font-size: 0.9rem !important;
-        min-height: 40px !important;
-    }
-    
-    .auth-actions {
-        flex-direction: column !important;
-        gap: 12px !important;
-        margin-top: 20px !important;
-        justify-content: center !important;
-    }
-    
-    .auth-actions .btn {
-        width: calc(100% - 32px) !important;
-        max-width: 200px !important;
-        margin: 0 auto !important;
-        padding: 10px 16px !important;
-        font-size: 0.9rem !important;
-        min-height: 36px !important;
-    }
-    
-    /* Button Mobile Improvements - Higher Specificity */
-    body .btn {
-        padding: 8px 16px !important;
-        font-size: 0.9rem !important;
-        border-radius: 8px !important;
-        min-height: 32px !important;
-    }
-    
-    body .btn-large {
-        padding: 12px 20px !important;
-        font-size: 1rem !important;
-        min-height: 40px !important;
-    }
-    
-    /* General Mobile Improvements - Higher Specificity */
-    body .section {
-        margin-bottom: 20px !important;
-        padding: 20px 16px !important;
-    }
-    
-    body .card {
-        padding: 16px !important;
-        margin-bottom: 16px !important;
-    }
-    
-    /* Better mobile navigation - Higher Specificity */
-    body .header {
-        padding: 12px 0 !important;
-    }
-    
-    body .logout-btn {
-        padding: 8px 16px !important;
-        font-size: 0.85rem !important;
-        min-height: 32px !important;
-    }
-    
-    /* Ensure no elements touch screen edges - Higher Specificity */
-    body .daily-quest-section,
-    body .friends-section,
-    body .progress-section,
-    body .community-stats {
-        margin-left: 8px !important;
-        margin-right: 8px !important;
-    }
-    
-    /* Smaller icons and elements - Higher Specificity */
-    body .quest-icon,
-    body .friend-avatar,
-    body .profile-avatar,
-    body .stat-icon {
-        font-size: 1.5rem !important;
-    }
-    
-    body .quest-icon {
-        font-size: 2rem !important;
-    }
-    
-    /* Compact spacing - Higher Specificity */
-    body .quest-meta-item {
-        font-size: 0.8rem !important;
-        padding: 4px 8px !important;
-    }
-    
-    body .quest-type-badge {
-        font-size: 0.75rem !important;
-        padding: 4px 8px !important;
-    }
-}
-
-/* Extra Small Mobile Devices */
-@media (max-width: 480px) {
-    .container {
-        padding: 12px 8px;
-    }
-    
-    .daily-quest-section {
-        padding: 16px 12px;
-    }
-    
-    .daily-quest-card {
-        padding: 16px 12px;
-    }
-    
-    .quest-title {
-        font-size: 1.2rem;
-    }
-    
-    .quest-description {
-        font-size: 0.85rem;
-    }
-    
-    .modal-content {
-        width: 90%;
-        margin: 12px;
-        border-radius: 12px;
-    }
-    
-    .modal-header {
-        padding: 16px 12px;
-    }
-    
-    .modal-header h3 {
-        font-size: 1.2rem;
-    }
-    
-    .share-container,
-    .challenge-container,
-    .profile-container {
-        padding: 0 12px;
-    }
-    
-    .share-quest-info,
-    .share-friends-section,
-    .share-message-section {
-        padding: 0 12px;
-    }
-    
-    .quest-preview-card {
-        margin: 0 12px;
-        padding: 12px;
-    }
-    
-    .share-actions,
-    .challenge-actions,
-    .profile-actions {
-        padding: 16px 12px 0 12px;
-        margin: 0 12px;
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .share-actions .btn,
-    .challenge-actions .btn,
-    .profile-actions .btn {
-        width: calc(100% - 24px);
-        max-width: 180px;
-        margin: 0 auto;
-        padding: 8px 12px;
-        min-height: 32px;
-        font-size: 0.85rem;
-    }
-    
-    .btn {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        min-height: 32px;
-    }
-    
-    .logo {
-        font-size: 1.6rem;
-    }
-    
-    .stat-value {
-        font-size: 1.1rem;
-    }
-    
-    .section-header h2 {
-        font-size: 1.3rem;
-    }
-    
-    .progress-stats {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-    
-    .progress-number {
-        font-size: 1.4rem;
-    }
-    
-    .participation-stats {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .participation-number {
-        font-size: 1.2rem;
-    }
-    
-    .friends-list {
-        gap: 12px;
-    }
-    
-    .friend-card {
-        padding: 12px;
-        flex-direction: column;
-        text-align: center;
-        gap: 8px;
-    }
-    
-    .friend-actions {
-        flex-direction: column;
-        gap: 8px;
-        width: 100%;
-        max-width: 160px;
-    }
-    
-    .friend-actions .btn {
-        width: 100%;
-        min-width: auto;
-        padding: 6px 10px;
-        min-height: 28px;
-        font-size: 0.75rem;
-    }
-    
-    .section {
-        padding: 16px 12px;
-        margin-bottom: 16px;
-    }
-    
-    .card {
-        padding: 12px;
-        margin-bottom: 12px;
-    }
-    
-    /* Even smaller icons for very small screens */
-    .quest-icon {
-        font-size: 1.5rem;
-    }
-    
-    .friend-avatar,
-    .profile-avatar,
-    .stat-icon {
-        font-size: 1.2rem;
-    }
-    
-    /* Ensure no elements touch edges on very small screens */
-    .daily-quest-section,
-    .friends-section,
-    .progress-section,
-    .community-stats {
-        margin-left: 4px;
-        margin-right: 4px;
-    }
-}
-
-/* Landscape Mobile Orientation */
-@media (max-width: 768px) and (orientation: landscape) {
-    .header-content {
-        flex-direction: row;
-        gap: 24px;
-        text-align: left;
-    }
-    
-    .user-stats {
-        justify-content: flex-start;
         gap: 20px;
     }
     
-    .daily-quest-section {
-        padding: 20px 24px;
+    .section-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
     }
     
-    .quest-header {
-        flex-direction: row;
-        text-align: left;
-        align-items: center;
-        gap: 16px;
+    .quests-grid {
+        grid-template-columns: 1fr;
     }
     
-    .quest-meta {
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
+    .rewards-grid {
+        grid-template-columns: 1fr;
     }
-    
-    .quest-actions {
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-    }
-    
-    .quest-actions .btn {
-        width: auto;
-        min-width: 120px;
-        padding: 8px 16px;
-        font-size: 0.9rem;
-    }
-    
-    .progress-stats {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
-    
-    .progress-stat {
-        padding: 16px 12px;
-    }
-    
-    .progress-number {
-        font-size: 1.6rem;
-    }
-    
-    .friends-list {
+
+    .social-stats {
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+    }
+
+    .friends-list {
+        grid-template-columns: 1fr;
     }
     
-    .friend-card {
-        padding: 16px;
+    .logo {
+        font-size: 2rem;
     }
     
-    .friend-actions .btn {
-        padding: 8px 12px;
-        font-size: 0.8rem;
-        min-width: 80px;
-    }
-    
-    .modal-content {
-        max-height: 85vh;
-        width: 90%;
-        margin: 12px;
-    }
-    
-    .modal-header {
-        padding: 16px 20px;
-    }
-    
-    .share-container,
-    .challenge-container,
-    .profile-container {
-        padding: 0 20px;
+    .stat-value {
+        font-size: 1.25rem;
     }
 }
 
@@ -2329,12 +1656,11 @@ body::before {
 }
 
 .share-container {
-    padding: 24px 0;
+    padding: 0;
 }
 
 .share-quest-info {
-    margin-bottom: 40px;
-    padding: 0 24px;
+    margin-bottom: 32px;
 }
 
 .share-quest-info h4,
@@ -2342,8 +1668,8 @@ body::before {
     color: #f8fafc;
     font-size: 1.1rem;
     font-weight: 600;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
     border-bottom: 1px solid rgba(139, 69, 219, 0.2);
 }
 
@@ -2351,11 +1677,10 @@ body::before {
     background: rgba(15, 15, 35, 0.6);
     border: 1px solid rgba(139, 69, 219, 0.3);
     border-radius: 12px;
-    padding: 24px;
+    padding: 20px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin: 0 24px;
+    gap: 16px;
 }
 
 .quest-preview-icon {
@@ -2390,27 +1715,25 @@ body::before {
 }
 
 .share-friends-section {
-    margin-bottom: 40px;
-    padding: 0 24px;
+    margin-bottom: 32px;
 }
 
 .share-friends-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 8px;
+    gap: 12px;
 }
 
 .share-friend-item {
     background: rgba(15, 15, 35, 0.4);
     border: 1px solid rgba(139, 69, 219, 0.2);
     border-radius: 8px;
-    padding: 16px;
+    padding: 12px;
     cursor: pointer;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 }
 
 .share-friend-item:hover {
@@ -2471,29 +1794,27 @@ body::before {
 }
 
 .share-message-section {
-    margin-bottom: 40px;
-    padding: 0 24px;
+    margin-bottom: 32px;
 }
 
 .share-message-section label {
     display: block;
     color: #f8fafc;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .share-message-section textarea {
     width: 100%;
-    min-height: 100px;
+    min-height: 80px;
     background: rgba(15, 15, 35, 0.6);
     border: 1px solid rgba(139, 69, 219, 0.3);
     border-radius: 8px;
-    padding: 16px;
+    padding: 12px;
     color: #f8fafc;
     font-size: 0.9rem;
     resize: vertical;
     transition: border-color 0.3s ease;
-    margin-bottom: 8px;
 }
 
 .share-message-section textarea:focus {
@@ -2508,11 +1829,10 @@ body::before {
 
 .share-actions {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     justify-content: flex-end;
-    padding: 24px 24px 0 24px;
+    padding-top: 24px;
     border-top: 1px solid rgba(139, 69, 219, 0.2);
-    margin: 0 24px;
 }
 
 .share-actions .btn {
@@ -2782,50 +2102,4 @@ body::before {
 *:focus-visible {
     outline: 2px solid #8b45db;
     outline-offset: 2px;
-}
-
-/* Mobile Touch Improvements */
-@media (max-width: 768px) {
-    /* Better touch targets */
-    .btn,
-    .friend-card,
-    .quest-option-card,
-    .share-friend-item,
-    .modal-close {
-        -webkit-tap-highlight-color: rgba(139, 69, 219, 0.2);
-        touch-action: manipulation;
-    }
-    
-    /* Smooth scrolling for mobile */
-    .modal-content,
-    .share-container,
-    .challenge-container,
-    .profile-container {
-        -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
-    }
-    
-    /* Better mobile shadows */
-    .card,
-    .daily-quest-card,
-    .friend-card,
-    .quest-option-card {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    }
-    
-    /* Mobile-friendly hover states */
-    .btn:hover,
-    .friend-card:hover,
-    .quest-option-card:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    }
-    
-    /* Better mobile text readability */
-    .quest-description,
-    .friend-bio,
-    .profile-bio {
-        line-height: 1.6;
-        font-size: 0.95rem;
-    }
 }
