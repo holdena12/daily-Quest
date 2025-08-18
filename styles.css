@@ -2755,13 +2755,4 @@ body::before {
         line-height: 1.6;
         font-size: 0.95rem;
     }
-    
-    /* Mobile-friendly spacing */
-    .section {
-        margin-bottom: 20px;
-    }
-    
-    .card + .card {
-        margin-top: 16px;
-    }
 }
